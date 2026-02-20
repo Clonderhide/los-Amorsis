@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Los Amorsis — Inicio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gothic: { black: '#0a0a0f', purple: '#1a0a2e', wine: '#4a1628', silver: '#c0b8b8', rose: '#8b2942' },
+          },
+          fontFamily: { gothic: ['Cinzel', 'serif'], romantic: ['Cormorant Garamond', 'serif'], },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'Cormorant Garamond', serif; }
+    .font-gothic { font-family: 'Cinzel', serif; }
+    .bg-gradient-gothic { background: linear-gradient(135deg, #0a0a0f 0%, #1a0a2e 40%, #2d1b4e 70%, #0a0a0f 100%); }
+    .text-glow { text-shadow: 0 0 20px rgba(139, 41, 66, 0.5), 0 0 40px rgba(139, 41, 66, 0.3); }
+    .btn-glow:hover { box-shadow: 0 0 25px rgba(139, 41, 66, 0.6), 0 0 50px rgba(139, 41, 66, 0.3); }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade-in-up { animation: fadeInUp 0.8s ease-out forwards; }
+    .delay-1 { animation-delay: 0.2s; } .delay-2 { animation-delay: 0.4s; } .delay-3 { animation-delay: 0.6s; } .delay-4 { animation-delay: 0.8s; }
+    .opacity-0 { opacity: 0; }
+  </style>
+</head>
+<body class="bg-gothic-black text-silver min-h-screen antialiased">
+  <!-- Navbar fija -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-gothic-black/90 backdrop-blur-md border-b border-gothic-rose/30">
+    <div class="max-w-6xl mx-auto px-4 flex justify-between items-center h-16">
+      <a href="index.html" class="font-gothic text-xl text-silver hover:text-gothic-rose transition-colors duration-300">Los Amorsis</a>
+      <div class="flex gap-8">
+        <a href="index.html" class="text-gothic-rose font-medium border-b-2 border-gothic-rose pb-0.5">Inicio</a>
+        <a href="fotos.html" class="text-silver hover:text-gothic-rose transition-colors duration-300">Nuestras Fotos</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="min-h-screen flex flex-col justify-center items-center text-center px-4 pt-16 bg-gradient-gothic relative overflow-hidden">
+    <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cpath d=\'M30 5 L35 25 L55 30 L35 35 L30 55 L25 35 L5 30 L25 25 Z\' fill=\'none\' stroke=\'%238b2942\' stroke-opacity=\'0.08\' stroke-width=\'0.5\'/%3E%3C/svg%3E')] opacity-60"></div>
+    <h1 class="font-gothic text-5xl md:text-7xl lg:text-8xl text-silver font-bold text-glow animate-fade-in-up opacity-0">Los Amorsis</h1>
+    <p id="heroPhrase" class="font-romantic text-xl md:text-2xl text-gothic-rose/90 mt-6 italic animate-fade-in-up delay-1 opacity-0 max-w-xl">Cargando...</p>
+    <a href="fotos.html" class="mt-10 px-8 py-3 rounded-lg bg-gothic-rose/20 border border-gothic-rose text-gothic-rose font-gothic btn-glow transition-all duration-300 hover:bg-gothic-rose/30 animate-fade-in-up delay-2 opacity-0">Ver nuestras fotos</a>
+  </section>
+
+  <!-- Nuestra historia -->
+  <section class="py-20 px-4 bg-gothic-purple/50">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="font-gothic text-3xl md:text-4xl text-center text-silver mb-12">Nuestra historia</h2>
+      <p class="text-silver/90 text-lg md:text-xl text-center leading-relaxed italic">
+        Dos almas que se encontraron en el momento justo. Cada día escribimos un capítulo más de nuestra historia, con risas, complicidad y un amor que crece.
+      </p>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="py-20 px-4">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="font-gothic text-3xl text-center text-silver mb-16">Momentos importantes</h2>
+      <div class="space-y-12">
+        <div class="flex gap-6 items-start">
+          <div class="w-4 h-4 rounded-full bg-gothic-rose flex-shrink-0 mt-2"></div>
+          <div>
+            <h3 class="font-gothic text-gothic-rose text-lg">Primer encuentro</h3>
+            <p class="text-silver/80 mt-1">El día que nuestras miradas se cruzaron por primera vez.</p>
+          </div>
+        </div>
+        <div class="flex gap-6 items-start">
+          <div class="w-4 h-4 rounded-full bg-gothic-rose flex-shrink-0 mt-2"></div>
+          <div>
+            <h3 class="font-gothic text-gothic-rose text-lg">Primera cita</h3>
+            <p class="text-silver/80 mt-1">Una noche que marcó el inicio de algo hermoso.</p>
+          </div>
+        </div>
+        <div class="flex gap-6 items-start">
+          <div class="w-4 h-4 rounded-full bg-gothic-rose flex-shrink-0 mt-2"></div>
+          <div>
+            <h3 class="font-gothic text-gothic-rose text-lg">Primer viaje juntos</h3>
+            <p class="text-silver/80 mt-1">Aventuras y recuerdos que atesoran el corazón.</p>
+          </div>
+        </div>
+        <div class="flex gap-6 items-start">
+          <div class="w-4 h-4 rounded-full bg-gothic-rose flex-shrink-0 mt-2"></div>
+          <div>
+            <h3 class="font-gothic text-gothic-rose text-lg">Hoy y siempre</h3>
+            <p class="text-silver/80 mt-1">Cada día elegimos amarnos un poco más.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contador de días -->
+  <section class="py-20 px-4 bg-gothic-purple/30">
+    <div class="max-w-2xl mx-auto text-center">
+      <h2 class="font-gothic text-3xl text-silver mb-6">Días juntos</h2>
+      <p id="daysCounter" class="font-gothic text-5xl md:text-6xl text-gothic-rose text-glow">—</p>
+      <p class="text-silver/70 mt-2 italic">y contando...</p>
+    </div>
+  </section>
+
+  <!-- Mensajes románticos -->
+  <section class="py-20 px-4">
+    <div class="max-w-2xl mx-auto text-center">
+      <h2 class="font-gothic text-3xl text-silver mb-8">Un mensaje para ti</h2>
+      <div class="min-h-[120px] flex items-center justify-center">
+        <p id="romanticMessage" class="text-xl md:text-2xl text-gothic-rose/90 italic font-romantic">Haz clic en el botón para recibir un mensaje.</p>
+      </div>
+      <button id="btnMessage" class="mt-6 px-6 py-3 rounded-lg bg-gothic-rose/20 border border-gothic-rose text-gothic-rose font-gothic btn-glow transition-all duration-300 hover:bg-gothic-rose/30 cursor-pointer">
+        Nuevo mensaje
+      </button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 px-4 border-t border-gothic-rose/20 text-center">
+    <p class="font-gothic text-silver/80">Los Amorsis</p>
+    <p class="text-silver/50 text-sm mt-2 italic">Hecho con amor</p>
+  </footer>
+
+  <script>
+    // Frases hero (rotación)
+    const heroPhrases = [
+      'Donde termina el mundo, empieza nuestro amor.',
+      'Contigo cada día es una aventura hermosa.',
+      'Eres mi lugar favorito en el universo.',
+      'Juntos somos más fuertes que cualquier historia.',
+    ];
+    let phraseIndex = 0;
+    const heroEl = document.getElementById('heroPhrase');
+    if (heroEl) {
+      heroEl.textContent = heroPhrases[0];
+      setInterval(() => {
+        phraseIndex = (phraseIndex + 1) % heroPhrases.length;
+        heroEl.style.opacity = '0';
+        setTimeout(() => {
+          heroEl.textContent = heroPhrases[phraseIndex];
+          heroEl.style.opacity = '1';
+        }, 400);
+      }, 4000);
+    }
+
+    // Contador de días (fecha ejemplo: ajustar a la fecha real)
+    const startDate = new Date('2024-01-01');
+    const daysEl = document.getElementById('daysCounter');
+    function updateDays() {
+      const today = new Date();
+      const diff = Math.floor((today - startDate) / (1000 * 60 * 60 * 24));
+      if (daysEl) daysEl.textContent = diff.toLocaleString('es');
+    }
+    updateDays();
+    setInterval(updateDays, 60000);
+
+    // Mensajes románticos aleatorios
+    const messages = [
+      'Eres la razón por la que creo en el amor.',
+      'Tu sonrisa ilumina mis días.',
+      'Contigo encontré mi hogar.',
+      'Cada momento a tu lado es un regalo.',
+      'Te amo más que ayer y menos que mañana.',
+      'Eres mi persona favorita en el mundo.',
+      'Gracias por elegirme cada día.',
+      'Nuestra historia es mi favorita.',
+    ];
+    const msgEl = document.getElementById('romanticMessage');
+    const btnMsg = document.getElementById('btnMessage');
+    if (btnMsg && msgEl) {
+      btnMsg.addEventListener('click', () => {
+        msgEl.style.opacity = '0';
+        setTimeout(() => {
+          msgEl.textContent = messages[Math.floor(Math.random() * messages.length)];
+          msgEl.style.opacity = '1';
+        }, 300);
+      });
+    }
+  </script>
+</body>
+</html>

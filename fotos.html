@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Los Amorsis — Nuestras Fotos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gothic: { black: '#0a0a0f', purple: '#1a0a2e', wine: '#4a1628', silver: '#c0b8b8', rose: '#8b2942' },
+          },
+          fontFamily: { gothic: ['Cinzel', 'serif'], romantic: ['Cormorant Garamond', 'serif'], },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'Cormorant Garamond', serif; }
+    .font-gothic { font-family: 'Cinzel', serif; }
+    .bg-gradient-gothic { background: linear-gradient(135deg, #0a0a0f 0%, #1a0a2e 40%, #2d1b4e 70%, #0a0a0f 100%); }
+    .btn-glow:hover { box-shadow: 0 0 25px rgba(139, 41, 66, 0.6), 0 0 50px rgba(139, 41, 66, 0.3); }
+    .gallery-item { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .gallery-item:hover { transform: scale(1.03); box-shadow: 0 10px 40px rgba(139, 41, 66, 0.3); }
+    .lightbox-overlay { background: rgba(10, 10, 15, 0.95); }
+    .filter-btn.active { background: rgba(139, 41, 66, 0.4); border-color: #8b2942; color: #fff; }
+  </style>
+</head>
+<body class="bg-gothic-black text-silver min-h-screen antialiased">
+  <!-- Navbar fija -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-gothic-black/90 backdrop-blur-md border-b border-gothic-rose/30">
+    <div class="max-w-6xl mx-auto px-4 flex justify-between items-center h-16">
+      <a href="index.html" class="font-gothic text-xl text-silver hover:text-gothic-rose transition-colors duration-300">Los Amorsis</a>
+      <div class="flex gap-8">
+        <a href="index.html" class="text-silver hover:text-gothic-rose transition-colors duration-300">Inicio</a>
+        <a href="fotos.html" class="text-gothic-rose font-medium border-b-2 border-gothic-rose pb-0.5">Nuestras Fotos</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header galería -->
+  <header class="pt-24 pb-12 px-4 text-center bg-gradient-gothic">
+    <h1 class="font-gothic text-4xl md:text-5xl text-silver">Nuestras Fotos</h1>
+    <p class="text-gothic-rose/90 italic mt-2">Recuerdos que atesoramos</p>
+    <!-- Filtros -->
+    <div class="flex flex-wrap justify-center gap-3 mt-8">
+      <button class="filter-btn active px-4 py-2 rounded-lg border border-gothic-rose/50 text-silver hover:bg-gothic-rose/20 transition-all" data-filter="todos">Todos</button>
+      <button class="filter-btn px-4 py-2 rounded-lg border border-gothic-rose/50 text-silver hover:bg-gothic-rose/20 transition-all" data-filter="viajes">Viajes</button>
+      <button class="filter-btn px-4 py-2 rounded-lg border border-gothic-rose/50 text-silver hover:bg-gothic-rose/20 transition-all" data-filter="citas">Citas</button>
+      <button class="filter-btn px-4 py-2 rounded-lg border border-gothic-rose/50 text-silver hover:bg-gothic-rose/20 transition-all" data-filter="recuerdos">Recuerdos</button>
+    </div>
+    <!-- Botón música -->
+    <div class="mt-6">
+      <button id="btnMusic" class="px-4 py-2 rounded-lg border border-gothic-rose/50 text-gothic-rose btn-glow transition-all hover:bg-gothic-rose/20">
+        ♪ Reproducir música romántica
+      </button>
+    </div>
+  </header>
+
+  <!-- Galería grid -->
+  <main class="max-w-6xl mx-auto px-4 py-12">
+    <div id="gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Placeholders: viajes -->
+      <div class="gallery-item rounded-lg overflow-hidden cursor-pointer border border-gothic-rose/20" data-category="viajes" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=600&h=400&fit=crop" alt="Viaje 1" class="w-full h-56 object-cover">
+        <div class="p-3 bg-gothic-purple/50 text-center text-sm text-silver/80">Nuestro primer viaje</div>
+      </div>
+      <div class="gallery-item rounded-lg overflow-hidden cursor-pointer border border-gothic-rose/20" data-category="viajes" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&h=400&fit=crop" alt="Viaje 2" class="w-full h-56 object-cover">
+        <div class="p-3 bg-gothic-purple/50 text-center text-sm text-silver/80">Atardecer juntos</div>
+      </div>
+      <div class="gallery-item rounded-lg overflow-hidden cursor-pointer border border-gothic-rose/20" data-category="viajes" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=600&h=400&fit=crop" alt="Viaje 3" class="w-full h-56 object-cover">
+        <div class="p-3 bg-gothic-purple/50 text-center text-sm text-silver/80">Montañas</div>
+      </div>
+      <!-- Placeholders: citas -->
+      <div class="gallery-item rounded-lg overflow-hidden cursor-pointer border border-gothic-rose/20" data-category="citas" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600&h=400&fit=crop" alt="Cita 1" class="w-full h-56 object-cover">
+        <div class="p-3 bg-gothic-purple/50 text-center text-sm text-silver/80">Cena especial</div>
+      </div>
+      <div class="gallery-item rounded-lg overflow-hidden cursor-pointer border border-gothic-rose/20" data-category="citas" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600&h=400&fit=crop" alt="Cita 2" class="w-full h-56 object-cover">
+        <div class="p-3 bg-gothic-purple/50 text-center text-sm text-silver/80">Noche en la ciudad</div>
+      </div>
+      <div class="gallery-item rounded-lg overflow-hidden cursor-pointer border border-gothic-rose/20" data-category="citas" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600&h=400&fit=crop" alt="Cita 3" class="w-full h-56 object-cover">
+        <div class="p-3 bg-gothic-purple/50 text-center text-sm text-silver/80">Café juntos</div>
+      </div>
+      <!-- Placeholders: recuerdos -->
+      <div class="gallery-item rounded-lg overflow-hidden cursor-pointer border border-gothic-rose/20" data-category="recuerdos" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&h=400&fit=crop" alt="Recuerdo 1" class="w-full h-56 object-cover">
+        <div class="p-3 bg-gothic-purple/50 text-center text-sm text-silver/80">Celebración</div>
+      </div>
+      <div class="gallery-item rounded-lg overflow-hidden cursor-pointer border border-gothic-rose/20" data-category="recuerdos" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1529333242-e4b4fda2e257?w=600&h=400&fit=crop" alt="Recuerdo 2" class="w-full h-56 object-cover">
+        <div class="p-3 bg-gothic-purple/50 text-center text-sm text-silver/80">Risa y amor</div>
+      </div>
+      <div class="gallery-item rounded-lg overflow-hidden cursor-pointer border border-gothic-rose/20" data-category="recuerdos" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1529634806799-15c2ee8b2f3b?w=600&h=400&fit=crop" alt="Recuerdo 3" class="w-full h-56 object-cover">
+        <div class="p-3 bg-gothic-purple/50 text-center text-sm text-silver/80">Momentos únicos</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Botón mensaje sorpresa -->
+  <div class="text-center pb-12">
+    <button id="btnSurprise" class="px-5 py-2 rounded-lg border border-silver/40 text-silver/80 text-sm hover:border-gothic-rose/50 hover:text-gothic-rose transition-all">
+      ¿Un secreto?
+    </button>
+  </div>
+
+  <!-- Audio romántico local (se controla por JavaScript) -->
+  <audio id="romanticAudio" src="we got the moves.mp3"></audio>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="fixed inset-0 z-[100] lightbox-overlay hidden flex items-center justify-center p-4" onclick="closeLightbox(event)">
+    <button class="absolute top-4 right-4 text-silver hover:text-gothic-rose text-3xl z-10" aria-label="Cerrar">&times;</button>
+    <img id="lightboxImg" src="" alt="Ampliada" class="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl" onclick="event.stopPropagation()">
+  </div>
+
+  <!-- Modal sorpresa -->
+  <div id="surpriseModal" class="fixed inset-0 z-[110] lightbox-overlay hidden flex items-center justify-center p-4">
+    <div class="bg-gothic-purple border border-gothic-rose/50 rounded-xl p-8 max-w-md text-center shadow-2xl">
+      <p class="font-gothic text-2xl text-gothic-rose mb-4">💕 Mensaje sorpresa 💕</p>
+      <p id="surpriseText" class="text-silver text-lg italic">Eres la persona más especial del mundo para mí.</p>
+      <button id="closeSurprise" class="mt-6 px-6 py-2 rounded-lg border border-gothic-rose text-gothic-rose hover:bg-gothic-rose/20 transition-all">Cerrar</button>
+    </div>
+  </div>
+
+  <footer class="py-8 px-4 border-t border-gothic-rose/20 text-center">
+    <p class="font-gothic text-silver/80">Los Amorsis</p>
+    <p class="text-silver/50 text-sm mt-2 italic">Hecho con amor</p>
+  </footer>
+
+  <script>
+    // Filtros galería
+    const filters = document.querySelectorAll('.filter-btn');
+    const items = document.querySelectorAll('.gallery-item');
+    filters.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filters.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        items.forEach(el => {
+          const cat = el.dataset.category;
+          el.style.display = (filter === 'todos' || cat === filter) ? 'block' : 'none';
+        });
+      });
+    });
+
+    // Lightbox
+    function openLightbox(el) {
+      const img = el.querySelector('img');
+      if (!img) return;
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightboxImg');
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox(e) {
+      if (e.target.id !== 'lightbox' && !e.target.closest('button')) return;
+      document.getElementById('lightbox').classList.add('hidden');
+      document.getElementById('lightbox').classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Música: reproducir / pausar archivo MP3 local
+    let musicPlaying = false;
+    const btnMusic = document.getElementById('btnMusic');
+    const romanticAudio = document.getElementById('romanticAudio');
+    if (btnMusic) {
+      btnMusic.addEventListener('click', () => {
+        if (!romanticAudio) return;
+        if (!musicPlaying) {
+          romanticAudio.currentTime = 0;
+          romanticAudio.play();
+          btnMusic.textContent = '♪ Pausar música';
+          musicPlaying = true;
+        } else {
+          romanticAudio.pause();
+          btnMusic.textContent = '♪ Reproducir música romántica';
+          musicPlaying = false;
+        }
+      });
+    }
+
+    // Si la canción termina, reseteamos el botón
+    if (romanticAudio) {
+      romanticAudio.addEventListener('ended', () => {
+        musicPlaying = false;
+        if (btnMusic) btnMusic.textContent = '♪ Reproducir música romántica';
+      });
+    }
+
+    // Modal sorpresa
+    const surprisePhrases = [
+      'Eres la persona más especial del mundo para mí.',
+      'Cada foto aquí guarda un pedacito de nuestro amor.',
+      'Gracias por ser mi compañía en esta aventura.',
+      'Te amo más de lo que las palabras pueden decir.',
+      'Este sitio lo hice pensando en nosotros. 💜',
+    ];
+    const surpriseModal = document.getElementById('surpriseModal');
+    const surpriseText = document.getElementById('surpriseText');
+    document.getElementById('btnSurprise').addEventListener('click', () => {
+      if (surpriseText) surpriseText.textContent = surprisePhrases[Math.floor(Math.random() * surprisePhrases.length)];
+      surpriseModal.classList.remove('hidden');
+      surpriseModal.classList.add('flex');
+    });
+    document.getElementById('closeSurprise').addEventListener('click', () => {
+      surpriseModal.classList.add('hidden');
+      surpriseModal.classList.remove('flex');
+    });
+  </script>
+</body>
+</html>
